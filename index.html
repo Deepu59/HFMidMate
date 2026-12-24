@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>HFMidMate</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+  <span class="capsule" aria-hidden="true"></span>
+  <div>
+    <h1>HFMidMate</h1>
+    <p id="online">Pill box is online</p>
+  </div>
+</header>
+
+<section class="hero">
+  <p>Next dose</p>
+  <p class="time">2:00 PM</p>
+  <p id="status">Paracetamol, 1 tablet</p>
+  <p id="last">Morning dose taken at 8:02 AM</p>
+  <p id="alert"></p>
+  <ul class="day">
+    <li class="done"><b>Morning</b>8:00</li>
+    <li class="next"><b>Afternoon</b>2:00</li>
+    <li><b>Evening</b>6:00</li>
+    <li><b>Night</b>9:00</li>
+  </ul>
+</section>
+
+<button class="stop" data-cmd="1" aria-label="Stop alarm">Stop alarm</button>
+<div class="row">
+  <button data-cmd="2">Test box</button>
+  <button data-cmd="3">Test SMS</button>
+  <button data-cmd="4">Call family</button>
+</div>
+
+<section>
+  <h2>Medicines</h2>
+  <div id="list"><p><strong>Paracetamol</strong><br>10 left, 1 per dose, at 08:00 and 14:00</p></div>
+  <input id="name" placeholder="Medicine name">
+  <div class="two">
+    <input id="count" type="number" placeholder="Tablets in box">
+    <input id="dose" type="number" placeholder="Per dose">
+  </div>
+  <div class="two">
+    <label>First time<input id="t1" type="time"></label>
+    <label>Second time<input id="t2" type="time"></label>
+  </div>
+  <button id="add" disabled>Add medicine</button>
+</section>
+
+<section>
+  <h2>Family phone</h2>
+  <input id="phone" type="tel" placeholder="98XXXXXXXX">
+  <button data-save="v1" data-from="phone" disabled>Save phone</button>
+</section>
+
+<section>
+  <h2>Doctor appointment</h2>
+  <input id="appt" placeholder="Date, time and doctor">
+  <button data-save="v5" data-from="appt" disabled>Save appointment</button>
+</section>
+
+<section id="setup">
+  <h2>Connect your pill box</h2>
+  <input id="token" type="password" placeholder="Blynk Auth Token">
+  <button id="connect">Connect</button>
+</section>
+<p id="msg" role="status"></p>
+</main>
+<script src="qr.js"></script>
+</body>
+</html>
