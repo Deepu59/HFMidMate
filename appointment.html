@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HFMidMate">
+<meta name="theme-color" content="#f4f7fc">
+<title>Appointments | HFMidMate</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><p class="eyebrow">Doctor visits</p><h1>Appointments</h1></div>
+  </header>
+
+  <section class="card appointment-card">
+    <h2>Next appointment</h2>
+    <div class="appointment-date"><strong>18</strong><span>JAN<br>2026</span></div>
+    <p class="doctor-name">Dr. Anjali Sharma</p>
+    <p class="muted">10:30 AM · General Physician</p>
+  </section>
+
+  <section class="card">
+    <h2>Hospital details</h2>
+    <label for="doctor-name">Doctor name</label>
+    <input id="doctor-name" placeholder="Doctor name">
+    <label for="hospital-location">Hospital location</label>
+    <input id="hospital-location" placeholder="Hospital name and address">
+    <label for="appt">Appointment date and time</label>
+    <input id="appt" type="datetime-local">
+    <button data-save="v5" data-from="appt" disabled>Save appointment</button>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="index.html"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a href="medicine.html"><span aria-hidden="true">✚</span><small>Medicines</small></a>
+  <a class="active" href="appointment.html" aria-current="page"><span aria-hidden="true">▣</span><small>Appointments</small></a>
+  <a href="contact.html"><span aria-hidden="true">☎</span><small>Contact</small></a>
+  <a href="report.html"><span aria-hidden="true">≡</span><small>Report</small></a>
+</nav>
+</body>
+</html>

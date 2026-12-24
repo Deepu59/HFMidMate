@@ -4,74 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HFMidMate">
+<meta name="theme-color" content="#f4f7fc">
 <title>HFMidMate</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<header>
-  <span class="capsule" aria-hidden="true"></span>
-  <div>
-    <h1>HFMidMate</h1>
-    <p id="online">Pill box is online</p>
+  <header class="app-header">
+    <div class="brand">
+      <span class="capsule" aria-hidden="true"></span>
+      <div>
+        <h1>HFMidMate</h1>
+        <p id="online">Pill box is online</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p>Next dose</p>
+    <p class="time">2:00 PM</p>
+    <p id="status">Paracetamol, 1 tablet</p>
+    <p id="last">Morning dose taken at 8:02 AM</p>
+    <p id="alert"></p>
+    <ul class="day">
+      <li class="done"><b>Morning</b>8:00</li>
+      <li class="next"><b>Afternoon</b>2:00</li>
+      <li><b>Evening</b>6:00</li>
+    </ul>
+  </section>
+
+  <button class="stop" data-cmd="1" aria-label="Stop alarm">Stop alarm</button>
+
+  <section class="quick-actions" aria-label="Quick actions">
+    <a class="quick-action" href="medicine.html">
+      <span class="action-icon" aria-hidden="true">M</span>
+      <span><strong>Medicines</strong><small>3 doses scheduled</small></span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </a>
+    <a class="quick-action" href="appointment.html">
+      <span class="action-icon" aria-hidden="true">A</span>
+      <span><strong>Appointment</strong><small>View doctor details</small></span>
+      <span class="chevron" aria-hidden="true">›</span>
+    </a>
+  </section>
+
+  <div class="row">
+    <button data-cmd="2">Test box</button>
+    <button data-cmd="3">Test SMS</button>
+    <button data-cmd="4">Call family</button>
   </div>
-</header>
 
-<section class="hero">
-  <p>Next dose</p>
-  <p class="time">2:00 PM</p>
-  <p id="status">Paracetamol, 1 tablet</p>
-  <p id="last">Morning dose taken at 8:02 AM</p>
-  <p id="alert"></p>
-  <ul class="day">
-    <li class="done"><b>Morning</b>8:00</li>
-    <li class="next"><b>Afternoon</b>2:00</li>
-    <li><b>Evening</b>6:00</li>
-    <li><b>Night</b>9:00</li>
-  </ul>
-</section>
+  <section id="setup" class="card setup-card">
+    <span class="qr-icon" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <div>
+      <h2>Pair with QR</h2>
+      <p>Scan the QR code once. No auth token needed every time.</p>
+    </div>
+    <details class="manual-code">
+      <summary>Enter code manually</summary>
+      <label for="token">Pairing code</label>
+      <input id="token" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Enter pairing code">
+      <button id="connect" type="button">Save code</button>
+    </details>
+  </section>
 
-<button class="stop" data-cmd="1" aria-label="Stop alarm">Stop alarm</button>
-<div class="row">
-  <button data-cmd="2">Test box</button>
-  <button data-cmd="3">Test SMS</button>
-  <button data-cmd="4">Call family</button>
-</div>
-
-<section>
-  <h2>Medicines</h2>
-  <div id="list"><p><strong>Paracetamol</strong><br>10 left, 1 per dose, at 08:00 and 14:00</p></div>
-  <input id="name" placeholder="Medicine name">
-  <div class="two">
-    <input id="count" type="number" placeholder="Tablets in box">
-    <input id="dose" type="number" placeholder="Per dose">
-  </div>
-  <div class="two">
-    <label>First time<input id="t1" type="time"></label>
-    <label>Second time<input id="t2" type="time"></label>
-  </div>
-  <button id="add" disabled>Add medicine</button>
-</section>
-
-<section>
-  <h2>Family phone</h2>
-  <input id="phone" type="tel" placeholder="98XXXXXXXX">
-  <button data-save="v1" data-from="phone" disabled>Save phone</button>
-</section>
-
-<section>
-  <h2>Doctor appointment</h2>
-  <input id="appt" placeholder="Date, time and doctor">
-  <button data-save="v5" data-from="appt" disabled>Save appointment</button>
-</section>
-
-<section id="setup">
-  <h2>Connect your pill box</h2>
-  <input id="token" type="password" placeholder="Blynk Auth Token">
-  <button id="connect">Connect</button>
-</section>
-<p id="msg" role="status"></p>
+  <p id="msg" role="status"></p>
 </main>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a class="active" href="index.html" aria-current="page"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a href="medicine.html"><span aria-hidden="true">✚</span><small>Medicines</small></a>
+  <a href="appointment.html"><span aria-hidden="true">▣</span><small>Appointments</small></a>
+  <a href="contact.html"><span aria-hidden="true">☎</span><small>Contact</small></a>
+  <a href="report.html"><span aria-hidden="true">≡</span><small>Report</small></a>
+</nav>
 <script src="qr.js"></script>
 </body>
 </html>

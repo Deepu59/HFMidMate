@@ -30,3 +30,24 @@ function pairFromHash() {
 
 pairFromHash();
 window.addEventListener("hashchange", pairFromHash);
+
+const manualCodeInput = document.getElementById("token");
+const manualConnectButton = document.getElementById("connect");
+
+if (manualCodeInput && manualConnectButton) {
+  manualConnectButton.addEventListener("click", function () {
+    const code = manualCodeInput.value.trim();
+
+    if (!code) {
+      return;
+    }
+
+    window.localStorage.setItem("token", code);
+    manualCodeInput.value = "";
+
+    const message = document.getElementById("msg");
+    if (message) {
+      message.textContent = "Pill box paired";
+    }
+  });
+}

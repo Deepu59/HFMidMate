@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HFMidMate">
+<meta name="theme-color" content="#f4f7fc">
+<title>Medicines | HFMidMate</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div><p class="eyebrow">Care schedule</p><h1>Medicines</h1></div>
+  </header>
+
+  <section class="summary-card">
+    <p>Today's medicines</p>
+    <strong>3 doses</strong>
+  </section>
+
+  <section class="card">
+    <h2>Current medicine</h2>
+    <div id="list"><p><strong>Paracetamol</strong><br>10 left · 1 per dose · 08:00, 14:00 and 18:00</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Add medicine</h2>
+    <label for="name">Medicine name</label>
+    <input id="name" placeholder="e.g. Metformin">
+    <div class="two">
+      <div><label for="count">Tablets in box</label><input id="count" type="number" placeholder="30"></div>
+      <div><label for="dose">Per dose</label><input id="dose" type="number" placeholder="1"></div>
+    </div>
+    <div class="three-times">
+      <div><label for="t1">Morning</label><input id="t1" type="time"></div>
+      <div><label for="t2">Afternoon</label><input id="t2" type="time"></div>
+      <div><label for="t3">Evening</label><input id="t3" type="time"></div>
+    </div>
+    <button id="add" disabled>Add medicine</button>
+  </section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="index.html"><span aria-hidden="true">⌂</span><small>Home</small></a>
+  <a class="active" href="medicine.html" aria-current="page"><span aria-hidden="true">✚</span><small>Medicines</small></a>
+  <a href="appointment.html"><span aria-hidden="true">▣</span><small>Appointments</small></a>
+  <a href="contact.html"><span aria-hidden="true">☎</span><small>Contact</small></a>
+  <a href="report.html"><span aria-hidden="true">≡</span><small>Report</small></a>
+</nav>
+</body>
+</html>
