@@ -73,7 +73,7 @@ async function readBlynkEndpoint(path, token) {
 }
 
 async function readPin(pin, token) {
-  const value = await readBlynkEndpoint("/get?pin=" + encodeURIComponent(pin), token);
+  const value = await readBlynkEndpoint("/get?" + encodeURIComponent(pin), token);
   return normalizeResponse(value);
 }
 
@@ -96,9 +96,9 @@ async function pollBlynk() {
   try {
     const [connectedValue, status, lastEvent, alert] = await Promise.all([
       readBlynkEndpoint("/isHardwareConnected", token),
+      readPin("V1", token),
       readPin("V2", token),
-      readPin("V3", token),
-      readPin("V7", token),
+      readPin("V6", token),
     ]);
 
     const connectedText = normalizeResponse(connectedValue).trim().toLowerCase();
@@ -138,7 +138,7 @@ async function pollBlynk() {
   }
 }
 
-async function writeV4(command) {
+async function writeCommand(command) {
   const token = getPairingToken();
 
   if (!token) {
@@ -147,7 +147,7 @@ async function writeV4(command) {
   }
 
   try {
-    await readBlynkEndpoint("/update?V4=" + encodeURIComponent(command), token);
+    await readBlynkEndpoint("/update?V3=" + encodeURIComponent(command), token);
     setMessage("");
   } catch (error) {
     setMessage("Request failed. Unable to send the pill box command.");
@@ -156,7 +156,7 @@ async function writeV4(command) {
 
 document.querySelectorAll("[data-cmd]").forEach((button) => {
   button.addEventListener("click", () => {
-    writeV4(button.getAttribute("data-cmd"));
+    writeCommand(button.getAttribute("data-cmd"));
   });
 });
 
