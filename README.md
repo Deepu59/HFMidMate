@@ -8,6 +8,10 @@ A smart medicine pill-box web app for iPhone.
 
 ![HFMidMate QR code](hfmidmate-qr.png)
 
+## Hardware
+
+See the [HFMidMate circuit diagram](hardware/README.md#circuit-diagram).
+
 ## iPhone QR pairing
 
 Open this link format after adding a pairing code:
